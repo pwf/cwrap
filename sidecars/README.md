@@ -40,5 +40,6 @@ args = [{ match = "s3://[a-z0-9.-]{3,63}(/[A-Za-z0-9_./-]{0,512})?" }]
 - **`target`:** a word the tool takes before the command, such as ssh's host: `target = { match = "web[0-9]+\\.example\\.com" }`.
 - **`keep-order = true`:** the tool gets options and args in the order typed; otherwise options come first. For tools like find, where order matters.
 - **An option takes one of three values:** `true` for a flag; `["a", "b"]` for exact values; `{ match = "regex" }` for a full match.
+- **`required = true`:** the command is refused without that option. A required flag is `{ flag = true, required = true }`.
 - **`args`:** the command's positional arguments, in order.
 - **Anything not listed is refused,** with the reason.

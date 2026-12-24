@@ -46,7 +46,7 @@ def check(words):
             if o in given:
                 raise Refused(f"option {o} given twice")
             spec = opts[o]
-            if spec is True:
+            if spec is True or isinstance(spec, dict) and spec.get("flag"):
                 if eq:
                     raise Refused(f"{o} takes no value")
                 given[o] = None
